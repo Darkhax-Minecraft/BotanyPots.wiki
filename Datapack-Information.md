@@ -1,9 +1,10 @@
 This mod uses the vanilla data pack system to load all of it's data. If you run a mod pack or a server you can create custom data packs to alter the mod or add support for additional features. If you are a mod developer you can also use your mod's data folder to add built in support for Botany Pots without any Java code!
 
 ## Quick Links
-- [Soil]()
-- [Crops]()
-- [Fertilizer]()
+- [Soil](https://github.com/Darkhax-Minecraft/BotanyPots/wiki/Datapack-Information#soil)
+- [Crops](https://github.com/Darkhax-Minecraft/BotanyPots/wiki/Datapack-Information#crops)
+- [Fertilizer](https://github.com/Darkhax-Minecraft/BotanyPots/wiki/Datapack-Information#fertilizer)
+
 
 ## Soil
 Soil files are used to add support for new soil blocks. They define the item used to get the soil into the pot and several other properties. Soil files are loaded from `data/botanypots_soils/modid/` where modid is the namespace for your mod or datapack. You can find examples of all default soils [here](https://github.com/Darkhax-Minecraft/BotanyPots/tree/1.14.4/src/main/resources/data/botanypots/botanypots_soils).
@@ -29,6 +30,7 @@ Here is a break down of the various properties of a crop file followed by an exa
 ```
 
 To sumarize the above json, this defines a new soil in the dirt category. It has a base growth tick rate of 250 world ticks. It is obtained by putting dirt in a pot, and will look like dirt.
+
 
 ## Crops
 Crop files are used to add support for new crops. They define the seed to plant the crop, what the crop produces, and several other things. Crop files are loaded from `data/botanypots_crops/modid/` where modid is the namespace for your mod or datapack. You can find all default crops [here](https://github.com/Darkhax-Minecraft/BotanyPots/tree/1.14.4/src/main/resources/data/botanypots/botanypots_crops).
@@ -86,6 +88,7 @@ Here is a break down of the various properties of a crops file followed by an ex
 ```
 
 To summarize the above json, it adds a wheat crop that is created by using a wheat seed on any soil in the farmland category. It will be displayed as the max growth stage of the crop block while rendering. There is a 75% chance that the crop will yield one wheat, and a 5% chance that it will yield an additional one to two wheat, and another 5% chance that it will drop one to two wheat seeds. The crop will take soilTicks X 1.2 X 3 ticks to mature.
+
 
 ## Fertilizer
 Fertilizer files are used to add support for new fertilizer items. Players can use fertilizer items to temporarily speed up the growing time of a crop. Fertilizers are loaded from `data/botanypots_fertilizers/modid/` where modid is the namespace for your mod or data pack. You can find all default fertilizers [here](https://github.com/Darkhax-Minecraft/BotanyPots/tree/1.14.4/src/main/resources/data/botanypots/botanypots_fertilizer).
