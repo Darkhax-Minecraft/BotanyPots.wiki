@@ -9,6 +9,10 @@ The growth time of a crop is the amount of game ticks it takes for a newly plant
 
 *Growth Time = 200 \* 1.2 \* 3* = 720 Game Ticks (36 seconds)
 
+## Reloads And Existing Pots?
+When using the reload command all of the crop, soil, and fertilizer information will be recalculated. This includes any datapacks, mod support, and CraftTweaker scripts that may be in use. For performance reasons the crop and soil in a pot are cached instead of looking up the information multiple times per frame and tick. Unfortunately this has the side effect of creating a hard reference to the old information. This means that if you change the crop or soil data for a crop or soil already in a pot, that specific pot will act as if the data had not been changed. This is a temporary issue and is fixed by reloading the chunk/world, or by harvesting the crop. **As a general reminder, the vanilla /reload command is not intended for production use. It is a debug tool and using it can cause syncing issues. This goes for all mods and not just Botany Pots.**
+
+
 ## Vanilla Soils
 | Id                     | Item        | Categories          | Tick Rate |
 |------------------------|-------------|---------------------|-----------|
