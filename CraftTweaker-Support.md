@@ -76,4 +76,3 @@ This will completely remove all the soils currently registered. This is useful f
 ```zenscript
 Soil.removeAll();
 ```
-```
