@@ -3,7 +3,7 @@ This mod has built in support for [CraftTweaker](https://www.curseforge.com/mine
 ## Quick Links
 - [Soils](https://github.com/Darkhax-Minecraft/BotanyPots/wiki/CraftTweaker-Support#soils)
 - [Crops](https://github.com/Darkhax-Minecraft/BotanyPots/wiki/CraftTweaker-Support#crops)
-- [Fertilizer](https://github.com/Darkhax-Minecraft/BotanyPots/wiki/CraftTweaker-Support#fertilizer)
+- [Fertilizers](https://github.com/Darkhax-Minecraft/BotanyPots/wiki/CraftTweaker-Support#fertilizers)
 
 ## Soils
 With CraftTweaker you can add, remove, and modify soils using scripts. Before you can do this you must first import the Soil class into your script file. This is essential for all soil related ZenScript methods. 
@@ -82,6 +82,103 @@ This will completely remove all the soils currently registered. This is useful f
 Soil.removeAll();
 ```
 
+## Crops
+With CraftTweaker you can modify, remove, and create new crops. Make sure you implement the Crop class in your script before using any of these methods. 
+
+**Create A Crop**    
+This can be used to create a new crop. Keep in mind that drops need to be added separately. 
+- `id` - The id of the crop. This must be a valid namespaced id.
+- `seed` - The item used to plant the crop.
+` `display` - The block to display when rendering the crop.
+- `ticks` - One of the factors for how long a crop takes to grow.
+- `multiplier` - Another factor for how long the crop takes to grow.
+- `categories` - An array of soil categories this crop can be grown in.
+
+```zenscript
+// Crop.create(String id, IIngredient seed, MCBlockState display, int ticks, float multiplier, String[] categories);
+Crop.create("examplepack:gold", <item:minecraft:gold_nugget>, <blockstate:minecraft:gold_block>, 3000, 2, ["stone"]);
+```
+
+**Remove A Crop**    
+Removes a crop based on it's id.
+```zenscript
+// Crop.remove(String id);
+Crop.remove("botanypots:wheat");
+```
+
+**Set Seed Item**    
+Sets the item used to plant the crop.
+```zenscript
+// Crop.setSeed(String id, IIngredient seed);
+Crop.setSeed("botanypots:wheat", <item:minecraft:diamond>);
+```
+
+**Set Display Block**    
+Sets the block rendered for the crop.
+```zenscript
+// Crop.setDisplay(String id, MCBlockState state);
+Crop.setDisplay("botanypots:wheat", <blockstate:minecraft:snow_block>);
+
+**Set Tick Rate**    
+Sets the crop tick factor. 
+```zenscript
+// Crop.setTickRate(String id, int tickRate);
+Crop.setTickRate("botanypots:wheat", 5000);
+```
+
+**Set Growth Modifier**    
+Sets the growth multiplier/modifier for the crop.
+```zenscript
+// Crop.setGrowthModifier(String id, float modifier);
+Crop.setGrowthMofieir("botanypots:wheat", 1.8);
+
+**Categories**
+You can add, remove, and clear categories for a crop. Categories are used to match the valid soils to the crop.
+```zenscript
+// Crop.addCategory(String id, String[] categories);
+Crop.addCategory("botanypots:wheat", ["stone", "snow"]);
+
+// Crop.removeCategory(String id, String[] categories);
+Crop.removeCategory("botanypots:wheat", ["dirt"]);
+
+// Crop.clearCategories(String id);
+Crop.clearCategories("botanypots:wheat");
+```
+
+**Adding Drops**    
+This adds a new potential drop to the crop.
+- `id` - The id of the crop to add it to.
+- `drop` - The item to drop.
+- `chance` - The chance it drops.
+- `min` - The min amount of that item to give.
+- `max` - The max amount of that item to give.
+```zenscript
+// Crop.addDrop(String id, IItemStack drop, float chance, int min, int max);
+Crop.addDrop("botanypots:wheat", <item:minecraft:diamond>, 0.05, 1, 1);
+```
+
+**Removing Drops**    
+Removes any drops that have a matching item.
+```zenscript
+// Crop.removeDrop(String id, IIngredient toRemove);
+Crop.removeDrop("botanypots:wheat", <item:minecraft:wheat_seeds>);
+```
+
+**Getting All Ids**    
+This will give you an array of all the known crop ids at the time.
+
+```zenscript
+Fertilizer.getAllIds();
+```
+
+**Removing All Crops**    
+This will completely remove all the crops currently registered. This is useful for if you want to recreate all the data from scratch through scripts. 
+
+```zenscript
+Fertilizer.removeAll();
+```
+
+**
 ## Fertilizers
 With CraftTweaker you can modify, remove, and create new fertilizers using CraftTweaker. Make sure you implement the Fertilizer class in your script before trying to access fertilizer methods. 
 
@@ -128,7 +225,7 @@ This will give you an array of all the known fertilizer ids at the time.
 Fertilizer.getAllIds();
 ```
 
-**Removing All Soil**    
+**Removing All Fertilizers**    
 This will completely remove all the fertilizers currently registered. This is useful for if you want to recreate all the data from scratch through scripts. 
 
 ```zenscript
