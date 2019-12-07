@@ -1,5 +1,10 @@
 This mod has built in support for [CraftTweaker](https://www.curseforge.com/minecraft/mc-mods/crafttweaker). CraftTweaker is a very popular scripting framework for Minecraft that allows mod packs and servers to heavily customize the game. With CraftTweaker you will be able to easily customize the soils, crops, and fertilizers in this mod. Please keep in mind that this is not a tutorial on CraftTwekaer and only concepts relevant to BotanyPots will be covered. To learn about CraftTweaker read their [official documentation](https://docs.blamejared.com/1.14/).
 
+## Quick Links
+- Soils
+- Crops
+- Fertilizer
+
 ## Soils
 With CraftTweaker you can add, remove, and modify soils using scripts. Before you can do this you must first import the Soil class into your script file. This is essential for all soil related ZenScript methods. 
 
@@ -75,4 +80,57 @@ This will completely remove all the soils currently registered. This is useful f
 
 ```zenscript
 Soil.removeAll();
+```
+
+## Fertilizers
+With CraftTweaker you can modify, remove, and create new fertilizers using CraftTweaker. Make sure you implement the Fertilizer class in your script before trying to access fertilizer methods. 
+
+```zenscript
+import mods.botanypots.Fertilizer;
+```
+
+**Creating Fertilizers**    
+Creates a new fertilizer. These can be used to grow crops faster. 
+- `id` - The identifier for the fertilizer.
+- `ingredient` - The item used for the fertilizer.
+- `minTick` - The minimum amount of ticks added by the fertilizer.
+- `maxTick` - The maximum amount of ticks added by the fertilizer.
+```zenscript
+// Fertilizer.create(String id, IIngredient ingredient, int minTick, int maxTick);
+Fertilizer.create("examplepack:stick", <item:minecraft:stick>, 250, 550);
+```
+
+**Removing Fertilizers**    
+This can be used to remove a fertilizer.
+```zenscript
+// Fertilizer.remove(String id);
+Fertilizer.remove("botanypots:bonemeal");
+```
+
+**Changing Fertilizer Ticks**    
+This will change the growth tick range added by the fertilizer.
+```zenscript
+// Fertilizer.setTicks(String id, int minTick, int maxTick);
+Fertilizer.setTicks("botanypots:bonemeal", 800, 900);
+```
+
+**Changing Fertilizer Ingredients**    
+Sets the ingredient item that is the fertilizer.
+```zenscript
+// Fertilizer.setIngredient(String id, IIngredient ingredient);
+Fertilizer.setIngredient("botanypots:bonemeal", <item:minecraft:sugar>);
+```
+
+**Getting All Ids**    
+This will give you an array of all the known fertilizer ids at the time.
+
+```zenscript
+Fertilizer.getAllIds();
+```
+
+**Removing All Soil**    
+This will completely remove all the fertilizers currently registered. This is useful for if you want to recreate all the data from scratch through scripts. 
+
+```zenscript
+Fertilizer.removeAll();
 ```
