@@ -1,9 +1,9 @@
 This mod has built in support for [CraftTweaker](https://www.curseforge.com/minecraft/mc-mods/crafttweaker). CraftTweaker is a very popular scripting framework for Minecraft that allows mod packs and servers to heavily customize the game. With CraftTweaker you will be able to easily customize the soils, crops, and fertilizers in this mod. Please keep in mind that this is not a tutorial on CraftTwekaer and only concepts relevant to BotanyPots will be covered. To learn about CraftTweaker read their [official documentation](https://docs.blamejared.com/1.14/).
 
 ## Quick Links
-- Soils
-- Crops
-- Fertilizer
+- [Soils](https://github.com/Darkhax-Minecraft/BotanyPots/wiki/CraftTweaker-Support#soils)
+- [Crops](https://github.com/Darkhax-Minecraft/BotanyPots/wiki/CraftTweaker-Support#crops)
+- [Fertilizer](https://github.com/Darkhax-Minecraft/BotanyPots/wiki/CraftTweaker-Support#fertilizer)
 
 ## Soils
 With CraftTweaker you can add, remove, and modify soils using scripts. Before you can do this you must first import the Soil class into your script file. This is essential for all soil related ZenScript methods. 
