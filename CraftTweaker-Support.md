@@ -62,3 +62,18 @@ Soil.removeCategory("botanypots:soul_sand", ["soul_sand"]);
 // Soil.clearCategories(String id);
 Soil.clearCategories("botanypots:farmland");
 ```
+
+**Getting All Ids**    
+This will give you an array of all the known soil ids at the time.
+
+```zenscript
+Soil.getAllIds();
+```
+
+**Removing All Soil**    
+This will completely remove all the soils currently registered. This is useful for if you want to recreate all the data from scratch through scripts. 
+
+```zenscript
+Soil.removeAll();
+```
+```
