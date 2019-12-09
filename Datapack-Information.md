@@ -7,7 +7,7 @@ This mod uses the vanilla data pack system to load all of it's data. If you run 
 
 
 ## Soil
-Soil files are used to add support for new soil blocks. They define the item used to get the soil into the pot and several other properties. Soil files are loaded from `data/botanypots_soils/modid/` where modid is the namespace for your mod or datapack. You can find examples of all default soils [here](https://github.com/Darkhax-Minecraft/BotanyPots/tree/1.14.4/src/main/resources/data/botanypots/botanypots_soils).
+Soil files are used to add support for new soil blocks. They define the item used to get the soil into the pot and several other properties. Soil files are loaded from `data/modid/recipes/` where modid is the namespace for your mod or datapack. You can find examples of all default soils [here](https://github.com/Darkhax-Minecraft/BotanyPots/tree/1.14.4/src/main/resources/data/botanypots/recipes/soil).
 
 Here is a break down of the various properties of a crop file followed by an example file and a summary. 
 
@@ -18,6 +18,7 @@ Here is a break down of the various properties of a crop file followed by an exa
 
 ```json
 {
+  "type": "botanypots:soil",
   "input": {
     "item": "minecraft:dirt"
   },
@@ -33,7 +34,7 @@ To sumarize the above json, this defines a new soil in the dirt category. It has
 
 
 ## Crops
-Crop files are used to add support for new crops. They define the seed to plant the crop, what the crop produces, and several other things. Crop files are loaded from `data/botanypots_crops/modid/` where modid is the namespace for your mod or datapack. You can find all default crops [here](https://github.com/Darkhax-Minecraft/BotanyPots/tree/1.14.4/src/main/resources/data/botanypots/botanypots_crops).
+Crop files are used to add support for new crops. They define the seed to plant the crop, what the crop produces, and several other things. Crop files are loaded from `data/modid/recipes/` where modid is the namespace for your mod or datapack. You can find all default crops [here](https://github.com/Darkhax-Minecraft/BotanyPots/tree/1.14.4/src/main/resources/data/botanypots/recipes/crops).
 
 Here is a break down of the various properties of a crops file followed by an example file. 
 
@@ -46,6 +47,7 @@ Here is a break down of the various properties of a crops file followed by an ex
 
 ```json
 {
+  "type": "botanypots:crop",
   "seed": {
     "item": "minecraft:wheat_seeds"
   },
@@ -91,7 +93,7 @@ To summarize the above json, it adds a wheat crop that is created by using a whe
 
 
 ## Fertilizer
-Fertilizer files are used to add support for new fertilizer items. Players can use fertilizer items to temporarily speed up the growing time of a crop. Fertilizers are loaded from `data/botanypots_fertilizers/modid/` where modid is the namespace for your mod or data pack. You can find all default fertilizers [here](https://github.com/Darkhax-Minecraft/BotanyPots/tree/1.14.4/src/main/resources/data/botanypots/botanypots_fertilizer).
+Fertilizer files are used to add support for new fertilizer items. Players can use fertilizer items to temporarily speed up the growing time of a crop. Fertilizers are loaded from `data/modid/recipes/` where modid is the namespace for your mod or data pack. You can find all default fertilizers [here](https://github.com/Darkhax-Minecraft/BotanyPots/tree/1.14.4/src/main/resources/data/botanypots/recipes/fertilizers).
 
 Here is a break down of the various properties of a fertilizer file followed by an example file and a summary. 
 
@@ -101,6 +103,7 @@ Here is a break down of the various properties of a fertilizer file followed by 
 
 ```json
 {
+  "type": "botanypots:fertilizer",
   "fertilizer": {
     "item": "minecraft:bone_meal"
   },
