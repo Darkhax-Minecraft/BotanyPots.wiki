@@ -1,5 +1,7 @@
 This mod has built in support for [CraftTweaker](https://www.curseforge.com/minecraft/mc-mods/crafttweaker). CraftTweaker is a very popular scripting framework for Minecraft that allows mod packs and servers to heavily customize the game. With CraftTweaker you will be able to easily customize the soils, crops, and fertilizers in this mod. Please keep in mind that this is not a tutorial on CraftTwekaer and only concepts relevant to BotanyPots will be covered. To learn about CraftTweaker read their [official documentation](https://docs.blamejared.com/1.14/).
 
+NOTE: If you are using 1.14.4 you should refer to [this](https://gist.github.com/Darkhax/691afd19a2a864bbbec34e991f9c7775) page instead. Formulas and balancing was significantly changed as part of 1.15.2.
+
 ## Quick Links
 - [Soils](https://github.com/Darkhax-Minecraft/BotanyPots/wiki/CraftTweaker-Support#soils)
 - [Crops](https://github.com/Darkhax-Minecraft/BotanyPots/wiki/CraftTweaker-Support#crops)
@@ -28,28 +30,28 @@ Soil.create("examplepack:rock", <item:minecraft:stone>, <blockstate:minecraft:st
 Removes a soil from the game's data.
 ```zenscript
 // Soil.remove(String id);
-Soil.remove("botanypots:podzol");
+Soil.remove("botanypots:soil/podzol");
 ```
 
 **Changing Soil Tick Rate**    
 Changes the tick rate of a given soil.
 ```zenscript
 // Soil.setTicks(String id, int ticks);
-Soil.setTicks("botanypots:grass", 1300);
+Soil.setTicks("botanypots:soil/grass", 1300);
 ```
 
 **Changing Soil Ingredient**    
 Changes the items used to put the soil into the botany pot.
 ```zenscript
 // Soil.setIngredient(String id, IIngredient ingredient);
-Soil.setIngredient("botanypots:soul_sand", <item:minecraft:sand>);
+Soil.setIngredient("botanypots:soil/soul_sand", <item:minecraft:sand>);
 ```
 
 **Changing Soil Display**    
 Changes the block displayed for the soil.
 ```zenscript
 // Soil.setDisplayState(String id, MCBlockState state);
-Soil.setDisplayState("botanypots:dirt", <blockstate:minecraft:snow>);
+Soil.setDisplayState("botanypots:soil/dirt", <blockstate:minecraft:snow>);
 ```
 
 **Changing Soil Categories**    
@@ -57,15 +59,15 @@ Changes the categories associated with the soil. These are used to match crops t
 ```zenscript
 // Add a category to a soil.
 // Soil.addCategory(String id, String[] categoriesToAdd);
-Soil.addCategory("botanypots:soul_sand", ["nether"]);
+Soil.addCategory("botanypots:soil/soul_sand", ["nether"]);
 
 // Remove a category from a soil.
 // Soil.removeCategory(String id, String[] categoriesToRemove);
-Soil.removeCategory("botanypots:soul_sand", ["soul_sand"]);
+Soil.removeCategory("botanypots:soil/soul_sand", ["soul_sand"]);
 
 // Clear all categories from a soil.
 // Soil.clearCategories(String id);
-Soil.clearCategories("botanypots:farmland");
+Soil.clearCategories("botanypots:soil/farmland");
 ```
 
 **Getting All Ids**    
@@ -103,46 +105,46 @@ Crop.create("examplepack:gold", <item:minecraft:gold_nugget>, <blockstate:minecr
 Removes a crop based on it's id.
 ```zenscript
 // Crop.remove(String id);
-Crop.remove("botanypots:wheat");
+Crop.remove("botanypots:crop/wheat");
 ```
 
 **Set Seed Item**    
 Sets the item used to plant the crop.
 ```zenscript
 // Crop.setSeed(String id, IIngredient seed);
-Crop.setSeed("botanypots:wheat", <item:minecraft:diamond>);
+Crop.setSeed("botanypots:crop/wheat", <item:minecraft:diamond>);
 ```
 
 **Set Display Block**    
 Sets the block rendered for the crop.
 ```zenscript
 // Crop.setDisplay(String id, MCBlockState state);
-Crop.setDisplay("botanypots:wheat", <blockstate:minecraft:snow_block>);
+Crop.setDisplay("botanypots:crop/wheat", <blockstate:minecraft:snow_block>);
 
 **Set Tick Rate**    
 Sets the crop tick factor. 
 ```zenscript
 // Crop.setTickRate(String id, int tickRate);
-Crop.setTickRate("botanypots:wheat", 5000);
+Crop.setTickRate("botanypots:crop/wheat", 5000);
 ```
 
 **Set Growth Modifier**    
 Sets the growth multiplier/modifier for the crop.
 ```zenscript
 // Crop.setGrowthModifier(String id, float modifier);
-Crop.setGrowthMofieir("botanypots:wheat", 1.8);
+Crop.setGrowthMofieir("botanypots:crop/wheat", 1.8);
 
 **Categories**
 You can add, remove, and clear categories for a crop. Categories are used to match the valid soils to the crop.
 ```zenscript
 // Crop.addCategory(String id, String[] categories);
-Crop.addCategory("botanypots:wheat", ["stone", "snow"]);
+Crop.addCategory("botanypots:crop/wheat", ["stone", "snow"]);
 
 // Crop.removeCategory(String id, String[] categories);
-Crop.removeCategory("botanypots:wheat", ["dirt"]);
+Crop.removeCategory("botanypots:crop/wheat", ["dirt"]);
 
 // Crop.clearCategories(String id);
-Crop.clearCategories("botanypots:wheat");
+Crop.clearCategories("botanypots:crop/wheat");
 ```
 
 **Adding Drops**    
@@ -154,14 +156,14 @@ This adds a new potential drop to the crop.
 - `max` - The max amount of that item to give.
 ```zenscript
 // Crop.addDrop(String id, IItemStack drop, float chance, int min, int max);
-Crop.addDrop("botanypots:wheat", <item:minecraft:diamond>, 0.05, 1, 1);
+Crop.addDrop("botanypots:crop/wheat", <item:minecraft:diamond>, 0.05, 1, 1);
 ```
 
 **Removing Drops**    
 Removes any drops that have a matching item.
 ```zenscript
 // Crop.removeDrop(String id, IIngredient toRemove);
-Crop.removeDrop("botanypots:wheat", <item:minecraft:wheat_seeds>);
+Crop.removeDrop("botanypots:crop/wheat", <item:minecraft:wheat_seeds>);
 ```
 
 **Getting All Ids**    
@@ -201,21 +203,21 @@ Fertilizer.create("examplepack:stick", <item:minecraft:stick>, 250, 550);
 This can be used to remove a fertilizer.
 ```zenscript
 // Fertilizer.remove(String id);
-Fertilizer.remove("botanypots:bonemeal");
+Fertilizer.remove("botanypots:fertilizer/bonemeal");
 ```
 
 **Changing Fertilizer Ticks**    
 This will change the growth tick range added by the fertilizer.
 ```zenscript
 // Fertilizer.setTicks(String id, int minTick, int maxTick);
-Fertilizer.setTicks("botanypots:bonemeal", 800, 900);
+Fertilizer.setTicks("botanypots:fertilizer/bonemeal", 800, 900);
 ```
 
 **Changing Fertilizer Ingredients**    
 Sets the ingredient item that is the fertilizer.
 ```zenscript
 // Fertilizer.setIngredient(String id, IIngredient ingredient);
-Fertilizer.setIngredient("botanypots:bonemeal", <item:minecraft:sugar>);
+Fertilizer.setIngredient("botanypots:fertilizer/bonemeal", <item:minecraft:sugar>);
 ```
 
 **Getting All Ids**    
