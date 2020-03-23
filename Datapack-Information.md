@@ -1,5 +1,7 @@
 This mod uses the vanilla data pack system to load all of it's data. If you run a mod pack or a server you can create custom data packs to alter the mod or add support for additional features. If you are a mod developer you can also use your mod's data folder to add built in support for Botany Pots without any Java code!
 
+NOTE: If you are using 1.14.4 you should refer to [this](https://gist.github.com/Darkhax/c722d1289ab793b1252023f0750cfe8d) page instead. Formulas and balancing was significantly changed as part of 1.15.2.
+
 ## Quick Links
 - [Soil](https://github.com/Darkhax-Minecraft/BotanyPots/wiki/Datapack-Information#soil)
 - [Crops](https://github.com/Darkhax-Minecraft/BotanyPots/wiki/Datapack-Information#crops)
