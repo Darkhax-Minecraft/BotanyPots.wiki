@@ -203,21 +203,21 @@ Fertilizer.create("examplepack:stick", <item:minecraft:stick>, 250, 550);
 This can be used to remove a fertilizer.
 ```zenscript
 // Fertilizer.remove(String id);
-Fertilizer.remove("botanypots:fertilizer/bonemeal");
+Fertilizer.remove("botanypots:fertilizers/bone_meal");
 ```
 
 **Changing Fertilizer Ticks**    
 This will change the growth tick range added by the fertilizer.
 ```zenscript
 // Fertilizer.setTicks(String id, int minTick, int maxTick);
-Fertilizer.setTicks("botanypots:fertilizer/bonemeal", 800, 900);
+Fertilizer.setTicks("botanypots:fertilizers/bone_meal", 800, 900);
 ```
 
 **Changing Fertilizer Ingredients**    
 Sets the ingredient item that is the fertilizer.
 ```zenscript
 // Fertilizer.setIngredient(String id, IIngredient ingredient);
-Fertilizer.setIngredient("botanypots:fertilizer/bonemeal", <item:minecraft:sugar>);
+Fertilizer.setIngredient("botanypots:fertilizers/bone_meal", <item:minecraft:sugar>);
 ```
 
 **Getting All Ids**    
