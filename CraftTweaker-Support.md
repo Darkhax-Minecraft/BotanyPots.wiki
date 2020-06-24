@@ -170,14 +170,14 @@ Crop.removeDrop("botanypots:crop/wheat", <item:minecraft:wheat_seeds>);
 This will give you an array of all the known crop ids at the time.
 
 ```zenscript
-Fertilizer.getAllIds();
+Crop.getAllIds();
 ```
 
 **Removing All Crops**    
 This will completely remove all the crops currently registered. This is useful for if you want to recreate all the data from scratch through scripts. 
 
 ```zenscript
-Fertilizer.removeAll();
+Crop.removeAll();
 ```
 
 **
