@@ -1,5 +1,7 @@
 This mod has built in support for [CraftTweaker](https://www.curseforge.com/minecraft/mc-mods/crafttweaker). CraftTweaker is a very popular scripting framework for Minecraft that allows mod packs and servers to heavily customize the game. With CraftTweaker you will be able to easily customize the soils, crops, and fertilizers in this mod. Please keep in mind that this is not a tutorial on CraftTwekaer and only concepts relevant to BotanyPots will be covered. To learn about CraftTweaker read their [official documentation](https://docs.blamejared.com/1.14/).
 
+It is recommended that you read the [technical information]() overview before creating new content using CraftTweaker. Doing so will help you understand the values and what you are doing with them.
+
 NOTE: If you are using 1.14.4 you should refer to [this](https://gist.github.com/Darkhax/691afd19a2a864bbbec34e991f9c7775) page instead. Formulas and balancing was significantly changed as part of 1.15.2.
 
 ## Quick Links
@@ -19,11 +21,11 @@ This will create a new soil entry that players can use in the botany pot.
 - `id` - The id of the new soil. This is a namespaced id an must be in the valid `namespace:path` format.
 - `ingredient` - The ingredient used to determine which items/blocks are used to put the soil in a pot.
 - `displayState` - The block state to display for the soil in the pot.
-- `tickRate` - The tick rate for the soil.
+- `growthModifier` - Modifies the time a crop takes to grow. 1f = instant growth. 0 = normal growth. -1f = never grows. 0.15 = 15% faster, -0.15 = 15% slower.
 - `categories` - An array of categories associated with the new soil.
 ```zenscript
-// Soil.create(String id, IIngredient ingredient, MCBlockState displayState, int tickRate, String[] categories);
-Soil.create("examplepack:rock", <item:minecraft:stone>, <blockstate:minecraft:stone>, 100, ["rocky"]);
+// Soil.create(String id, IIngredient ingredient, MCBlockState displayState, float growthModifier, String[] categories);
+Soil.create("examplepack:rock", <item:minecraft:stone>, <blockstate:minecraft:stone>, 0f, ["rocky"]);
 ```
 
 **Removing A Soil**    
@@ -92,13 +94,12 @@ This can be used to create a new crop. Keep in mind that drops need to be added 
 - `id` - The id of the crop. This must be a valid namespaced id.
 - `seed` - The item used to plant the crop.
 ` `display` - The block to display when rendering the crop.
-- `ticks` - One of the factors for how long a crop takes to grow.
-- `multiplier` - Another factor for how long the crop takes to grow.
+- `ticks` - The amount of ticks it generally takes for the crop to grow.
 - `categories` - An array of soil categories this crop can be grown in.
 
 ```zenscript
 // Crop.create(String id, IIngredient seed, MCBlockState display, int ticks, float multiplier, String[] categories);
-Crop.create("examplepack:gold", <item:minecraft:gold_nugget>, <blockstate:minecraft:gold_block>, 3000, 2, ["stone"]);
+Crop.create("examplepack:gold", <item:minecraft:gold_nugget>, <blockstate:minecraft:gold_block>, 3000, ["stone"]);
 ```
 
 **Remove A Crop**    
@@ -127,12 +128,6 @@ Sets the crop tick factor.
 // Crop.setTickRate(String id, int tickRate);
 Crop.setTickRate("botanypots:crop/wheat", 5000);
 ```
-
-**Set Growth Modifier**    
-Sets the growth multiplier/modifier for the crop.
-```zenscript
-// Crop.setGrowthModifier(String id, float modifier);
-Crop.setGrowthMofieir("botanypots:crop/wheat", 1.8);
 
 **Categories**
 You can add, remove, and clear categories for a crop. Categories are used to match the valid soils to the crop.
