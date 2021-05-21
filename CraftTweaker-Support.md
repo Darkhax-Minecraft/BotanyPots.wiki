@@ -28,10 +28,10 @@ val ironCrop = crops.create("examplepack:iron", <item:minecraft:iron_nugget>, [<
 This crop will have no drops. You need to add some for the crop to work properly. Information about this is in the next section.
 
 ### Modifying Crops
-To modify a crop you will need to get a ZenCrop value. This is provided when you create the crop but can also be retrieved using `crops.getSoil("cropid");`.
+To modify a crop you will need to get a ZenCrop value. This is provided when you create the crop but can also be retrieved using `crops.getCrop("cropid");`.
 
 ```zenscript
-val wheat = crops.getSoil("botanypots:crops/wheat");
+val wheat = crops.getCrop("botanypots:crops/wheat");
 
 // Adds a soil category.
 wheat.addCategory("soil_category_name");
