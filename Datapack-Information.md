@@ -1,23 +1,17 @@
-This mod uses the vanilla data pack system to load all of it's data. If you run a mod pack or a server you can create custom data packs to alter the mod or add support for additional features. If you are a mod developer you can also use your mod's data folder to add built in support for Botany Pots without any Java code!
+This mod uses the vanilla data pack system to load crops, soils, and fertilizers. This system allows mods, modpacks, and servers to alter the existing content in the mod or add completely new content. This guide assumes that you are already familiar with datapacks and know how to use them. You can learn more about data packs [here](https://minecraft.fandom.com/wiki/Data_pack). If you are developing a modpack it is also recommended to use the [Open Loader mod](https://www.curseforge.com/minecraft/mc-mods/open-loader) to automatically load your datapacks from the config folder. 
 
-NOTE: If you are using 1.14.4 you should refer to [this](https://gist.github.com/Darkhax/c722d1289ab793b1252023f0750cfe8d) page instead. Formulas and balancing was significantly changed as part of 1.15.2.
+## Soils
+Soil files are used to add support for new soils for the botany pots. Soils determine the type of crops a pot can grow and can also apply a growth modifier to change how fast crops will grow. You can find the vanilla soil files as an example [here](https://github.com/Darkhax-Minecraft/BotanyPots/tree/1.20.1/common/src/main/resources/data/botanypots/recipes/minecraft/soil).
 
-## Quick Links
-- [Soil](https://github.com/Darkhax-Minecraft/BotanyPots/wiki/Datapack-Information#soil)
-- [Crops](https://github.com/Darkhax-Minecraft/BotanyPots/wiki/Datapack-Information#crops)
-- [Fertilizer](https://github.com/Darkhax-Minecraft/BotanyPots/wiki/Datapack-Information#fertilizer)
+### Properties
+Soil files have access to the following properties.
+- **type:** This tells Minecraft what type of data is in your file. Soils will always use `botanypots:soil` for this value.
+- **input:** Defines the type of item used to place the soil in the pot. This uses the same format as crafting ingredients and can match items, tags, and other supported ingredient options.
+- **display:** The block to display inside the pot. You can learn more about customizing these in the DisplayStates section of the guide.
+- **categories:** An array of categories that the soil can grow. Any crop with at least one matching category can grow in the soil. There is no practical limit to the number of categories you can define.
+- **growthModifier:** A speed modifier applied to the growth of the crop. A value of 1 will not change the growth time while a value of 2 will make the crop grow twice as fast. Negative values are not allowed, but a value of 0.5 would make the crop grow 50% slower.
 
-
-## Soil
-Soil files are used to add support for new soil blocks. They define the item used to get the soil into the pot and several other properties. Soil files are loaded from `data/modid/recipes/` where modid is the namespace for your mod or datapack. You can find examples of all default soils [here](https://github.com/Darkhax-Minecraft/BotanyPots/tree/1.14.4/src/main/resources/data/botanypots/recipes/soil).
-
-Here is a break down of the various properties of a crop file followed by an example file and a summary. 
-
-- **input** - The item used to get the fertilizer. This uses the vanilla Ingredient format and can be an item, an item tag, or even a list of items. For best results it is recommended that only one item is defined as an input.
-- **display** - This is the block displayed in the pot. The sub tag of **block** is used to define the block to display. The sub tag of **properties** is an optional tag that can be used to specify block state properties such as the age or rotation.
-- **categories** - This is an array of category strings. These are used to match crops to their valid soils.
-- **ticks** - This is the amount of world ticks it takes for the soil to produce a growth tick for a crop. Higher numbers mean that crops will take longer to grow.
-
+### Example Crop
 ```json
 {
   "type": "botanypots:soil",
@@ -27,62 +21,62 @@ Here is a break down of the various properties of a crop file followed by an exa
   "display": {
     "block": "minecraft:dirt"
   },
-  "categories": ["dirt"],
-  "ticks": 250
+  "categories": [
+    "dirt"
+  ],
+  "growthModifier": 1
 }
 ```
 
-To sumarize the above json, this defines a new soil in the dirt category. It has a base growth tick rate of 250 world ticks. It is obtained by putting dirt in a pot, and will look like dirt.
-
-
 ## Crops
-Crop files are used to add support for new crops. They define the seed to plant the crop, what the crop produces, and several other things. Crop files are loaded from `data/modid/recipes/` where modid is the namespace for your mod or datapack. You can find all default crops [here](https://github.com/Darkhax-Minecraft/BotanyPots/tree/1.14.4/src/main/resources/data/botanypots/recipes/crops).
+Crop files are used to add support for new crops. They define properties such as the growth time of the crop and the items that drop when the crop is harvested. You can find the vanilla crop files as an example [here](https://github.com/Darkhax-Minecraft/BotanyPots/tree/1.20.1/common/src/main/resources/data/botanypots/recipes/minecraft/crop).
 
-Here is a break down of the various properties of a crops file followed by an example file. 
+### Properties
+Crops have access to the following properties.
 
-- **seed** - This is the seed item that is used to plant the crop. You can use item tags or any other format that is supported by a vanilla ingredient, although it is recommended to only have one valid seed input.
-- **categories** - This is an array of strings which contain all the soil categories that the crop can be planted on.
-- **growthTicks** - The number of growth ticks required for the crop to be ready for harvest. The higher the value the longer it will take to grow. This can not be 0 or negative.
-- **growthModifier** - A general modifier added to the growth time for the crop. The higher the value the longer it will take. Lower than 1 will speed it up. This can not be 0 or negative.
-- **display** - This is the block displayed when the crop grows. The sub tag of **block** is used to define the block to display. The sub tag of **properties** is an optional tag that can be used to specify block state properties such as the age or rotation. 
-- **results** - Results is an array of items that the crop can yield when harvested. Each entry has a percent **chance** value which is rolled for each entry. If the check succeeds then the yield will contain the result's **output** which is an ItemStack object. They will also get between **minRolls** and **maxRolls* copies of that item.
+- **type:** - This tells Minecraft what type of data is in your file. Crops will always use `botanypots:crop` for this value.
+- **seed:** - Defines the type of item used to place the crop in the pot. This uses the same format as crafting ingredients and can match items, tags, and other supported ingredient options.
+- **categories:** - An array of categories that the crop can grow in. Any soil with at least one matching category can grow the crop. There is no practical limit to the number of categories you can define.
+- **growthTicks:** - The amount of time in ticks that a normal harvest cycle will take. There are 20 ticks in a second. Most crops take 1200 ticks by default which is a minute.
+- **display:** - The block to display inside the pot. You can learn more about customizing these in the DisplayStates section of the guide.
+- **drops:** The items that will drop when the crop is harvested. You can learn more about this in the HarvestDrops section.
 
+#### HarvestDrops
+Each drop has a few properties that you can customize.
+
+- **chance:** - The percent chance that the item will drop when the crop is harvested. This is a value from 0 to 1, where 0 is a 0% chance, 0.5 is a 50% chance, and 1 is a 100% chance.
+- **output:** - The item to output. This uses the same format as crafting recipe outputs.
+- **minRolls / maxRolls:** - By default each drop entry will only be rolled once however these options will allow you to roll the entry less or more times. This is determined by randomly selecting an inclusive value between the min and max. If you set the min to 0 there is a chance for no drops to generate.
+
+### Example Soil
 ```json
 {
   "type": "botanypots:crop",
   "seed": {
-    "item": "minecraft:wheat_seeds"
+    "item": "minecraft:carrot"
   },
-  "categories":["farmland"],
-  "growthTicks": 3,
-  "growthModifier": 1.2,
+  "categories": [
+    "dirt",
+    "farmland"
+  ],
+  "growthTicks": 1200,
   "display": {
-    "block": "minecraft:wheat",
-    "properties": {
-      "age": 7
-    }
+    "type": "botanypots:aging",
+    "block": "minecraft:carrots"
   },
-  "results": [
+  "drops": [
     {
-      "chance": 0.75,
+      "chance": 1.00,
       "output": {
-        "item": "minecraft:wheat"
-      },
-      "minRolls": 1,
-      "maxRolls": 1
-    },
-    {
-      "chance": 0.05,
-      "output": {
-        "item": "minecraft:wheat"
+        "item": "minecraft:carrot"
       },
       "minRolls": 1,
       "maxRolls": 2
     },
     {
-      "chance": 0.05,
+      "chance": 0.15,
       "output": {
-        "item": "minecraft:wheat_seeds"
+        "item": "minecraft:carrot"
       },
       "minRolls": 1,
       "maxRolls": 2
@@ -91,27 +85,91 @@ Here is a break down of the various properties of a crops file followed by an ex
 }
 ```
 
-To summarize the above json, it adds a wheat crop that is created by using a wheat seed on any soil in the farmland category. It will be displayed as the max growth stage of the crop block while rendering. There is a 75% chance that the crop will yield one wheat, and a 5% chance that it will yield an additional one to two wheat, and another 5% chance that it will drop one to two wheat seeds. The crop will take soilTicks X 1.2 X 3 ticks to mature.
-
-
 ## Fertilizer
-Fertilizer files are used to add support for new fertilizer items. Players can use fertilizer items to temporarily speed up the growing time of a crop. Fertilizers are loaded from `data/modid/recipes/` where modid is the namespace for your mod or data pack. You can find all default fertilizers [here](https://github.com/Darkhax-Minecraft/BotanyPots/tree/1.14.4/src/main/resources/data/botanypots/recipes/fertilizers).
+Fertilizer files are used to add support for new bonemeal like items. You can find the vanilla fertilizers [here](https://github.com/Darkhax-Minecraft/BotanyPots/tree/1.20.1/common/src/main/resources/data/botanypots/recipes/minecraft/fertilizer).
 
-Here is a break down of the various properties of a fertilizer file followed by an example file and a summary. 
+### Properties
+Fertilizer files have the following properties.
 
-- **fertilizer** - This is the item to assign the fertilizer properties to. This is an ingredient meaning you can use an item, an item tag, or even a list of items. 
-- **minTicks** - The lowest amount of ticks to accelerate the growth of the crop by.
-- **maxTicks** - The highest amount of ticks to accelerate the growth of the crop by.
+- **type:** This tells Minecraft what type of data is in your file. Fertilizers will always use `botanypots:fertilizer` for this value.
+- **ingredient:** Defines the type of item that can be used as a fertilizer. This uses the same format as crafting ingredients and can match items, tags, and other supported ingredient options.
+- **min_growth:** The minimum amount of growth ticks to add to the growth cycle.
+- **max_growth:** The maximum amount of growth ticks to add to the growth cycle.
 
+### Example
 ```json
 {
   "type": "botanypots:fertilizer",
-  "fertilizer": {
+  "ingredient": {
     "item": "minecraft:bone_meal"
   },
-  "minTicks": 50,
-  "maxTicks": 80
+  "min_growth": 400,
+  "max_growth": 550
 }
 ```
 
-To summarize the above file, this defines bone meal as a fertilizer. When bone meal is right clicked on a botany pot it will accelerate the growth time by 50 to 80 world ticks. 
+## Pot Interactions
+Pot interactions are a special type of recipe that allow you to work with the items inside of the pot directly. For example right clicking the pot with a hoe to turn dirt into farmland. You can find the vanilla pot interactions as an example [here](https://github.com/Darkhax-Minecraft/BotanyPots/tree/1.20.1/common/src/main/resources/data/botanypots/recipes/minecraft/pot_interaction).
+
+### Properties
+- **type:** - This tells Minecraft what type of data is in your file. Pot interactions will always use `botanypots:pot_interaction` for this value.
+- **held_ingredient:** - The condition for the held item being used on the pot. This uses the same format as a crafting recipe ingredient.
+- **soil_ingredient:** - An optional condition for the item in the soil slot. This uses the same format as a crafting recipe ingredient.
+- **seed_ingredient:** - An optional condition for the item in the seed slot. This uses the same format as a crafting recipe ingredient.
+- **soil_output:** - An optional item stack to replace the item in the soil slot. This uses the same format as crafting recipe outputs.
+- **seed_output:** - An optional item stack to replace the item in the seed slot. This uses the same format as crafting recipe outputs.
+- **sound:** - A sound to play when the interaction takes place.
+- **drops:** - A list of items to drop when the interaction happens.
+
+### Example
+```json
+{
+  "type": "botanypots:pot_interaction",
+  "held_ingredient": {
+    "tag": "bookshelf:hoes"
+  },
+  "soil_ingredient": {
+    "item": "minecraft:rooted_dirt"
+  },
+  "soil_output": {
+    "item": "minecraft:dirt",
+    "count": 1
+  },
+  "sound": {
+    "sound": "minecraft:item.hoe.till",
+    "category": "blocks"
+  },
+  "drops": [
+    {
+      "item": "minecraft:hanging_roots"
+    }
+  ]
+}
+```
+
+## DisplayStates
+Display states allow you to customize how a block is rendered by the pot. These consist of a few components and can get very complex if you want them to.
+
+### `botanypots:simple`
+A simple display state that renders the blockstate as it is. 
+
+#### Properties
+- **block:** - The ID of the block to render.
+- **properties:** - An optional set of blockstate properties.
+- **scale:** - Scales the block along the x, y, and z axis. Can be used to make the block bigger or smaller.
+- **offset:** - Offsets the position of the block. This can be used to make renders that are multiple blocks high or have special shapes.
+- **rotation:** - An array of rotations to apply to the block model.
+- **renderFluid:** - Some blocks will render a fluid around them by default. Setting this to false will ignore that fluid.
+
+###  `botanypots:transitional`
+Has the ability to render different block states over time based on the growth progress of the crop. For example if there are 3 phases defined each phase will render for 33% of the time. If there are 5 phases they will each render for 20% of the time. 
+
+#### Properties
+- **phases:** - An array of display states to render.
+
+### `botanypots:aging`
+Similar to `botanypots:transitional` however the phases are automatically generated behind the scenes based on the age property of the block. This allows blocks like wheat to automatically transition between their growth stages without manually defining all 7 states. If the block doesn't have an age property it will just render using a simple display state based on the default state. 
+
+#### Properties
+- **block:** - The ID of the block to generate phases from.
+
