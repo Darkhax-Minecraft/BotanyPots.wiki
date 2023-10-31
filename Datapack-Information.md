@@ -11,7 +11,7 @@ Soil files have access to the following properties.
 - **categories:** An array of categories that the soil can grow. Any crop with at least one matching category can grow in the soil. There is no practical limit to the number of categories you can define.
 - **growthModifier:** A speed modifier applied to the growth of the crop. A value of 1 will not change the growth time while a value of 2 will make the crop grow twice as fast. Negative values are not allowed, but a value of 0.5 would make the crop grow 50% slower.
 
-### Example Crop
+### Example Soil
 ```json
 {
   "type": "botanypots:soil",
@@ -48,7 +48,7 @@ Each drop has a few properties that you can customize.
 - **output:** - The item to output. This uses the same format as crafting recipe outputs.
 - **minRolls / maxRolls:** - By default each drop entry will only be rolled once however these options will allow you to roll the entry less or more times. This is determined by randomly selecting an inclusive value between the min and max. If you set the min to 0 there is a chance for no drops to generate.
 
-### Example Soil
+### Example Crop
 ```json
 {
   "type": "botanypots:crop",
